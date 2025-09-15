@@ -126,7 +126,7 @@ const Header = ({ activeSection, scrollToSection }) => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-16 left-0 right-0 bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-100">
+          <div className="md:hidden absolute top-16 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-lg border-b border-gray-100 dark:border-gray-800">
             <div className="px-6 py-4 space-y-4">
               {navItems.map((item) => (
                 <button
@@ -136,7 +136,7 @@ const Header = ({ activeSection, scrollToSection }) => {
                     setIsMobileMenuOpen(false);
                   }}
                   className={`block w-full text-left text-sm font-medium transition-colors duration-200 hover:text-blue-900 ${
-                    activeSection === item.id ? "text-blue-900" : "text-gray-700"
+                    activeSection === item.id ? "text-blue-900" : "text-gray-700 dark:text-gray-300"
                   }`}
                 >
                   {item.label}
