@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Moon, Sun } from "lucide-react";
 
 const Header = ({ activeSection, scrollToSection }) => {
   const [isScrolled, setIsScrolled] = useState(false);
