@@ -93,16 +93,35 @@ const Header = ({ activeSection, scrollToSection }) => {
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? (
-              <X className={`h-6 w-6 ${isScrolled ? "text-gray-700" : "text-white"}`} />
-            ) : (
-              <Menu className={`h-6 w-6 ${isScrolled ? "text-gray-700" : "text-white"}`} />
-            )}
-          </button>
+          <div className="md:hidden flex items-center space-x-2">
+            {/* Mobile Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              className={`p-2 rounded-full transition-all duration-200 hover:scale-110 ${
+                isScrolled 
+                  ? "bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700" 
+                  : "bg-white/20 hover:bg-white/30 backdrop-blur-sm"
+              }`}
+              aria-label="Toggle theme"
+            >
+              {isDarkMode ? (
+                <Sun className={`h-5 w-5 ${isScrolled ? "text-gray-700 dark:text-gray-300" : "text-white"}`} />
+              ) : (
+                <Moon className={`h-5 w-5 ${isScrolled ? "text-gray-700 dark:text-gray-300" : "text-white"}`} />
+              )}
+            </button>
+            
+            <button
+              className="p-2"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? (
+                <X className={`h-6 w-6 ${isScrolled ? "text-gray-700 dark:text-gray-300" : "text-white"}`} />
+              ) : (
+                <Menu className={`h-6 w-6 ${isScrolled ? "text-gray-700 dark:text-gray-300" : "text-white"}`} />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
